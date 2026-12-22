@@ -147,6 +147,12 @@
 </div></footer>
 
 <script>
+// stagger section reveals as they enter the viewport
+document.querySelectorAll("section .card, section .pillar, section .xp, section .sec-head, table.road").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=((i%4)*60)+"ms";});
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+// pointer-follow glow on cards
+document.querySelectorAll("a.card").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");});});
 fetch('data/projects.json').then(r=>r.json()).then(list=>{
   const body=document.getElementById('road-body');
   body.innerHTML=list.slice(0,6).map(p=>`<tr>

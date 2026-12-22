@@ -144,3 +144,39 @@ footer .links{margin-top:18px}
   table.road td,table.road th{padding-left:6px;padding-right:6px}
   .stat b{font-size:28px}
 }
+
+/* ---------- motion: restrained, gold-on-black language in this palette ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes maskUp{from{clip-path:inset(0 0 100% 0);transform:translateY(14px)}to{clip-path:inset(0 0 -20% 0);transform:none}}
+@keyframes drawLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+
+.hero .eyebrow,.hero .lede,.hero .links,.stats{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation-delay:.05s}
+.hero h1{animation:maskUp 1s cubic-bezier(.2,.7,.2,1) both .1s}
+.hero .lede{animation-delay:.28s}
+.hero .links{animation-delay:.4s}
+.stats{animation-delay:.5s}
+
+.rule{position:relative;height:1px;background:var(--line);margin:0;overflow:hidden}
+.rule:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5;animation:sweep 3.4s ease-in-out 1.2s infinite}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+a.card{position:relative;overflow:hidden}
+a.card:before{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(216,255,62,.10),transparent 60%);opacity:0;transition:opacity .35s}
+a.card:hover:before{opacity:1}
+a.card:hover{border-color:rgba(216,255,62,.35)}
+.card .more{display:inline-block;transition:transform .25s}
+a.card:hover .more{transform:translateX(4px)}
+
+.btn{position:relative;overflow:hidden}
+.btn:after{content:'';position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-140%);transition:transform .6s}
+.btn:hover:after{transform:translateX(240%)}
+
+@media(prefers-reduced-motion:reduce){
+  .hero .eyebrow,.hero h1,.hero .lede,.hero .links,.stats{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .rule:after,.btn:after{animation:none;display:none}
+}
