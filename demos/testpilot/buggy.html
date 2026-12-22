@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Orders API 1.0.0 — build with 7 injected defects — contract report</title>
+<style>
+:root{--ink:#0b0d10;--paper:#f7f5f0;--line:#1e242c;--muted:#7d8794;--good:#31c48d;--bad:#ff5c5c;--accent:#d8ff3e}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.55 ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:30px;letter-spacing:-.5px;margin:0 0 4px}
+.sub{color:var(--muted);font:12px/1.6 ui-monospace,monospace;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.card{border:1px solid #1c222a;background:#0f1216;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.5px}
+.card span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.card.good b{color:var(--good)}.card.bad b{color:var(--bad)}
+.ep{border:1px solid #1c222a;border-radius:10px;margin-bottom:14px;overflow:hidden}
+.ep header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0f1216;border-bottom:1px solid #1c222a}
+.ep h3{margin:0;font:600 14px/1.4 ui-monospace,monospace}
+.ep header span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 16px;border-bottom:1px solid #151a20;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.c-status{width:92px}
+.c-name{font-size:13px}
+.meta{color:var(--muted);font:11px/1.5 ui-monospace,monospace;margin-top:2px}
+.errs{margin-top:6px;color:#ffb4b4;font:12px/1.5 ui-monospace,monospace}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font:600 10px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.pill.passed{background:rgba(49,196,141,.14);color:var(--good);border:1px solid rgba(49,196,141,.3)}
+.pill.failed{background:rgba(255,92,92,.14);color:var(--bad);border:1px solid rgba(255,92,92,.32)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.mut{border:1px solid #2a3038;border-radius:10px;padding:18px 20px;margin-bottom:26px;background:linear-gradient(180deg,#12161b,#0e1115)}
+.mut-score{font-size:15px;margin-bottom:10px}.mut-score span{font-size:24px;font-weight:700;color:var(--accent);margin-right:8px}
+.mut ul{margin:0;padding-left:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.mut li{font-size:12.5px;color:#c9ced6}
+.mut li.killed b{color:#fff}.mut li.survived{color:var(--bad)}
+footer{margin-top:34px;color:var(--muted);font:11px/1.6 ui-monospace,monospace}
+</style></head><body><div class="wrap">
+<h1>Orders API 1.0.0 — build with 7 injected defects</h1>
+<div class="sub">target http://127.0.0.1:4011 (mutated build) · generated 2026-12-22T17:21:51.180Z</div>
+<div class="cards">
+  <div class="card"><b>18</b><span>cases</span></div>
+  <div class="card good"><b>5</b><span>passed</span></div>
+  <div class="card bad"><b>13</b><span>failed</span></div>
+  <div class="card"><b>28%</b><span>pass rate · 55ms</span></div>
+</div>
+
+    <section class="mut">
+      <div class="mut-score"><span>7/7</span> injected defects caught</div>
+      <ul><li class="killed">✕ <b>Token check removed</b> — caught by GET /orders rejects a request with no token</li><li class="killed">✕ <b>customer_id not validated</b> — caught by POST /orders rejects a body missing customer_id</li><li class="killed">✕ <b>Currency enum not validated</b> — caught by POST /orders rejects an unknown currency value</li><li class="killed">✕ <b>Page size bounds ignored</b> — caught by GET /orders rejects limit below minimum (0)</li><li class="killed">✕ <b>Unknown id returns 200</b> — caught by GET /orders/{id} returns 404 for an unknown id</li><li class="killed">✕ <b>Shipped order can be cancelled</b> — caught by POST /orders/{id}/cancel returns 409 when the order already shipped</li><li class="killed">✕ <b>Empty order accepted</b> — caught by POST /orders rejects an empty items array</li></ul>
+    </section>
+<section class="ep">
+      <header><h3>GET /orders</h3><span>4 cases · <b class="bad">3 failed</b></span></header>
+      <table>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">GET /orders rejects a request with no token<div class="meta">c01 · expected 401, got 200 · 15ms</div>
+          <div class="errs"><div>status: expected 401, got 200</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-passed">
+        <td class="c-status"><span class="pill passed">passed</span></td>
+        <td class="c-name">GET /orders returns 200 for a valid request<div class="meta">c02 · expected 200, got 200 · 20ms</div>
+          
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">GET /orders rejects limit below minimum (0)<div class="meta">c03 · expected 400, got 200 · 25ms</div>
+          <div class="errs"><div>status: expected 400, got 200</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">GET /orders rejects limit above maximum (101)<div class="meta">c04 · expected 400, got 200 · 30ms</div>
+          <div class="errs"><div>status: expected 400, got 200</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr></table>
+    </section><section class="ep">
+      <header><h3>POST /orders</h3><span>7 cases · <b class="bad">6 failed</b></span></header>
+      <table>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">POST /orders rejects a request with no token<div class="meta">c05 · expected 401, got 201 · 20ms</div>
+          <div class="errs"><div>status: expected 401, got 201</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-passed">
+        <td class="c-status"><span class="pill passed">passed</span></td>
+        <td class="c-name">POST /orders returns 201 for a valid request<div class="meta">c06 · expected 201, got 201 · 8ms</div>
+          
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">POST /orders rejects a body missing customer_id<div class="meta">c07 · expected 400, got 201 · 8ms</div>
+          <div class="errs"><div>status: expected 400, got 201</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">POST /orders rejects a body missing items<div class="meta">c08 · expected 400, got 201 · 7ms</div>
+          <div class="errs"><div>status: expected 400, got 201</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">POST /orders rejects a body missing currency<div class="meta">c09 · expected 400, got 201 · 10ms</div>
+          <div class="errs"><div>status: expected 400, got 201</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">POST /orders rejects an empty items array<div class="meta">c10 · expected 400, got 201 · 7ms</div>
+          <div class="errs"><div>status: expected 400, got 201</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">POST /orders rejects an unknown currency value<div class="meta">c11 · expected 400, got 201 · 7ms</div>
+          <div class="errs"><div>status: expected 400, got 201</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr></table>
+    </section><section class="ep">
+      <header><h3>GET /orders/{id}</h3><span>3 cases · <b class="bad">2 failed</b></span></header>
+      <table>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">GET /orders/{id} rejects a request with no token<div class="meta">c12 · expected 401, got 200 · 7ms</div>
+          <div class="errs"><div>status: expected 401, got 200</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-passed">
+        <td class="c-status"><span class="pill passed">passed</span></td>
+        <td class="c-name">GET /orders/{id} returns 200 for a valid request<div class="meta">c13 · expected 200, got 200 · 3ms</div>
+          
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">GET /orders/{id} returns 404 for an unknown id<div class="meta">c14 · expected 404, got 200 · 7ms</div>
+          <div class="errs"><div>status: expected 404, got 200</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr></table>
+    </section><section class="ep">
+      <header><h3>POST /orders/{id}/cancel</h3><span>4 cases · <b class="bad">2 failed</b></span></header>
+      <table>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">POST /orders/{id}/cancel rejects a request with no token<div class="meta">c15 · expected 401, got 200 · 8ms</div>
+          <div class="errs"><div>status: expected 401, got 200</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr>
+      <tr class="row-passed">
+        <td class="c-status"><span class="pill passed">passed</span></td>
+        <td class="c-name">POST /orders/{id}/cancel returns 200 for a valid request<div class="meta">c16 · expected 200, got 200 · 7ms</div>
+          
+        </td>
+      </tr>
+      <tr class="row-passed">
+        <td class="c-status"><span class="pill passed">passed</span></td>
+        <td class="c-name">POST /orders/{id}/cancel returns 404 for an unknown id<div class="meta">c17 · expected 404, got 404 · 9ms</div>
+          
+        </td>
+      </tr>
+      <tr class="row-failed">
+        <td class="c-status"><span class="pill failed">failed</span></td>
+        <td class="c-name">POST /orders/{id}/cancel returns 409 when the order already shipped<div class="meta">c18 · expected 409, got 200 · 6ms</div>
+          <div class="errs"><div>status: expected 409, got 200</div><div>$.error: required field is missing</div></div>
+        </td>
+      </tr></table>
+    </section>
+<footer>Generated by TestPilot — OpenAPI-driven contract suite. Cases are derived from the spec, not hand-written.</footer>
+</div></body></html>

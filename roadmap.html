@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 27 — Hossam Sultan</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<nav><div class="wrap"><a class="brand" href="index.html">Hossam<b>.</b>Sultan</a>
+<ul><li><a href="index.html#work">Work</a></li><li><a href="roadmap.html">The 27</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></nav>
+<section><div class="wrap">
+<div class="sec-head"><h2>The 27</h2><span class="mono">one every three days</span></div>
+<p style="max-width:68ch;color:var(--muted);margin:-14px 0 30px">Every project ships complete: working software, a test suite and a testing artefact, product-owner documentation, and a written data analysis. Different domain each time, no two that look like siblings.</p>
+<table class="road"><thead><tr><th style="width:44px">#</th><th>Project</th><th class="hide-sm">Domain</th><th class="hide-sm">Ship date</th><th style="width:90px">State</th></tr></thead><tbody id="road-body"></tbody></table>
+</div></section>
+<footer><div class="wrap"><div class="foot"><div class="small">Cairo · EET (UTC+2)<br>© 2026 Hossam Sultan</div></div></div></footer>
+<script>
+fetch('data/projects.json').then(r=>r.json()).then(list=>{
+ document.getElementById('road-body').innerHTML=list.map(p=>`<tr>
+  <td class="num">${String(p.n).padStart(2,'0')}</td>
+  <td><b style="font-weight:500">${p.name}</b> — <span style="color:#c6ccd4">${p.title}</span><div style="color:var(--muted);font-size:13px;margin-top:2px">${p.blurb}</div></td>
+  <td class="hide-sm mono" style="color:var(--muted)">${p.disc}</td>
+  <td class="hide-sm mono" style="color:var(--muted)">${p.date}</td>
+  <td><span class="state ${p.status}">${p.status}</span></td></tr>`).join('');
+});
+</script></body></html>

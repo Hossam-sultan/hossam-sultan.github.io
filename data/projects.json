@@ -1,0 +1,245 @@
+[
+ {
+  "n": 1,
+  "name": "ClinicFlow",
+  "title": "Dental clinic booking with patient reminders",
+  "disc": "Health",
+  "date": "2026-12-22",
+  "status": "next",
+  "blurb": "Appointment slots by doctor availability, booking, and an automatic reminder queue."
+ },
+ {
+  "n": 26,
+  "name": "CreditLedger",
+  "title": "Stock, credit sales, installments and receivables",
+  "disc": "Finance",
+  "date": "2026-12-23",
+  "status": "planned",
+  "blurb": "Credit limits, installment schedules, late-payment reminders, aging report, profit per sale."
+ },
+ {
+  "n": 27,
+  "name": "ChainOps",
+  "title": "Restaurant chain: shared menu, per-branch stock, counter orders",
+  "disc": "Retail",
+  "date": "2026-12-24",
+  "status": "planned",
+  "blurb": "One menu, branch stock, counter orders, branch-to-branch sales comparison."
+ },
+ {
+  "n": 2,
+  "name": "BakeryOps",
+  "title": "Bakery orders, stock and flour waste",
+  "disc": "Retail",
+  "date": "2026-12-27",
+  "status": "planned",
+  "blurb": "Daily production planning against orders, stock and waste."
+ },
+ {
+  "n": 3,
+  "name": "AdSleuth",
+  "title": "Misleading-ad and fake-image detection",
+  "disc": "Media",
+  "date": "2026-12-30",
+  "status": "planned",
+  "blurb": "Flags doctored images and claims that do not match the product."
+ },
+ {
+  "n": 4,
+  "name": "NeighbourWatch",
+  "title": "Neighbourhood complaints tracker",
+  "disc": "Civic",
+  "date": "2027-01-02",
+  "status": "planned",
+  "blurb": "Report, route and follow up on local complaints with status history."
+ },
+ {
+  "n": 5,
+  "name": "RentDay",
+  "title": "Equipment rental by the day with deposits",
+  "disc": "Operations",
+  "date": "2027-01-05",
+  "status": "planned",
+  "blurb": "Availability calendar, deposits, damage deductions, return checks."
+ },
+ {
+  "n": 6,
+  "name": "BillEye",
+  "title": "Utility bill OCR with pre-penalty alerts",
+  "disc": "Utilities",
+  "date": "2027-01-08",
+  "status": "planned",
+  "blurb": "Reads a bill, tracks the due date and warns before the penalty."
+ },
+ {
+  "n": 7,
+  "name": "RatePulse",
+  "title": "Currency rate tracker with alerts",
+  "disc": "Finance",
+  "date": "2027-01-11",
+  "status": "planned",
+  "blurb": "Rate history and threshold alerts across currencies."
+ },
+ {
+  "n": 8,
+  "name": "ProofRoute",
+  "title": "Delivery routing with photo proof",
+  "disc": "Logistics",
+  "date": "2027-01-14",
+  "status": "planned",
+  "blurb": "Route planning, proof-of-delivery photos, failed-attempt handling."
+ },
+ {
+  "n": 9,
+  "name": "CertiCheck",
+  "title": "Course certificates with verification codes",
+  "disc": "Education",
+  "date": "2027-01-17",
+  "status": "planned",
+  "blurb": "Issues certificates with a public verification page."
+ },
+ {
+  "n": 10,
+  "name": "PostPilot",
+  "title": "Social post scheduler with performance reporting",
+  "disc": "Marketing",
+  "date": "2027-01-20",
+  "status": "planned",
+  "blurb": "Plan posts, publish on schedule, report what performed."
+ },
+ {
+  "n": 11,
+  "name": "FitSize",
+  "title": "Clothing store with size suggestion",
+  "disc": "Retail",
+  "date": "2027-01-23",
+  "status": "planned",
+  "blurb": "Body measurements to size recommendation, returns reduced."
+ },
+ {
+  "n": 12,
+  "name": "GarageLog",
+  "title": "Vehicle inspection and service reminders",
+  "disc": "Automotive",
+  "date": "2027-01-26",
+  "status": "planned",
+  "blurb": "Inspection checklist, service history, next-service reminders."
+ },
+ {
+  "n": 13,
+  "name": "AccessScan",
+  "title": "Website accessibility audit",
+  "disc": "Web",
+  "date": "2027-01-29",
+  "status": "planned",
+  "blurb": "Automated WCAG scan with a prioritised fix list."
+ },
+ {
+  "n": 14,
+  "name": "PharmaStock",
+  "title": "Pharmacy stock with expiry alerts",
+  "disc": "Health",
+  "date": "2027-02-01",
+  "status": "planned",
+  "blurb": "Batch expiry tracking, near-expiry warnings, reorder points."
+ },
+ {
+  "n": 15,
+  "name": "SalesForecast",
+  "title": "Excel sales analysis with forecasting",
+  "disc": "Analytics",
+  "date": "2027-02-04",
+  "status": "planned",
+  "blurb": "Upload sales data, get trend, seasonality and a forecast."
+ },
+ {
+  "n": 16,
+  "name": "ShiftPay",
+  "title": "QR attendance and payroll",
+  "disc": "HR",
+  "date": "2027-02-07",
+  "status": "planned",
+  "blurb": "QR check-in, hours worked, payroll calculation with overtime."
+ },
+ {
+  "n": 17,
+  "name": "PitchSplit",
+  "title": "Five-a-side pitch booking with cost split",
+  "disc": "Sports",
+  "date": "2027-02-10",
+  "status": "planned",
+  "blurb": "Slot booking and splitting the pitch cost across players."
+ },
+ {
+  "n": 18,
+  "name": "ReceiptCompare",
+  "title": "Supermarket price comparison from a receipt photo",
+  "disc": "Consumer",
+  "date": "2027-02-13",
+  "status": "planned",
+  "blurb": "Reads a receipt, compares basket prices across stores."
+ },
+ {
+  "n": 19,
+  "name": "LandlordDesk",
+  "title": "Rental property management",
+  "disc": "Property",
+  "date": "2027-02-16",
+  "status": "planned",
+  "blurb": "Tenants, contracts, rent due, maintenance requests."
+ },
+ {
+  "n": 20,
+  "name": "LensBook",
+  "title": "Wedding photographer bookings and contracts",
+  "disc": "Events",
+  "date": "2027-02-19",
+  "status": "planned",
+  "blurb": "Availability, packages, contract and deposit tracking."
+ },
+ {
+  "n": 21,
+  "name": "UptimeWatch",
+  "title": "Uptime monitoring with alerts",
+  "disc": "Infrastructure",
+  "date": "2027-02-22",
+  "status": "planned",
+  "blurb": "Endpoint checks, incident history, alert routing."
+ },
+ {
+  "n": 22,
+  "name": "CodeReviewer",
+  "title": "Next.js code review and quality report",
+  "disc": "Engineering",
+  "date": "2027-02-25",
+  "status": "planned",
+  "blurb": "Static checks on a repo with a prioritised quality report."
+ },
+ {
+  "n": 23,
+  "name": "GiveClear",
+  "title": "Charity donations with expense transparency",
+  "disc": "Non-profit",
+  "date": "2027-02-28",
+  "status": "planned",
+  "blurb": "Donations in, expenses out, public transparency page."
+ },
+ {
+  "n": 24,
+  "name": "WorkOrder",
+  "title": "Workshop work orders and material costing",
+  "disc": "Manufacturing",
+  "date": "2027-03-03",
+  "status": "planned",
+  "blurb": "Work orders, material costs, labour, margin per job."
+ },
+ {
+  "n": 25,
+  "name": "CVMatch",
+  "title": "CV against job description scoring",
+  "disc": "Careers",
+  "date": "2027-03-06",
+  "status": "planned",
+  "blurb": "Scores a CV against a job advert and lists the gaps."
+ }
+]
