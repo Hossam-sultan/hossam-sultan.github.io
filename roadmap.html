@@ -2,18 +2,43 @@
 <title>Work — Hossam Sultan</title><link rel="stylesheet" href="assets/site.css"></head><body>
 <nav><div class="wrap"><a class="brand" href="index.html">Hossam<b>.</b>Sultan</a>
 <ul><li><a href="index.html#work">Projects</a></li><li><a href="roadmap.html">Work</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></nav>
+
 <section><div class="wrap">
-<div class="sec-head"><h2>The work</h2><span class="mono">projects across product, testing and data</span></div>
-<p style="max-width:68ch;color:var(--muted);margin:-14px 0 30px">Each project is complete: working software, a test suite and a testing artefact, product-owner documentation, and a written analysis. Different domain each time.</p>
-<table class="road"><thead><tr><th style="width:44px">#</th><th>Project</th><th class="hide-sm">Domain</th><th style="width:90px">State</th></tr></thead><tbody id="road-body"></tbody></table>
+  <div class="sec-head"><h2>Work</h2><span class="mono">live, and built by me</span></div>
+  <p style="max-width:66ch;color:var(--muted);margin:-14px 0 30px">Only what exists and runs. Each entry links to the thing itself.</p>
+
+  <div class="grid-2">
+    <a class="card" href="https://clinicflow-hossam-sultans-projects.vercel.app/">
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
+      <h3>ClinicFlow</h3>
+      <p>Dental clinic booking built on each dentist's real availability, with a 48-hour and 3-hour reminder queue and an analysis page showing which bookings go missing.</p>
+      <span class="more">Open the live app</span>
+    </a>
+    <a class="card" href="https://www.generaltrade-eg.com/ar">
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Sanity</span><span class="tag">Cloudflare</span></div>
+      <h3>General Trade</h3>
+      <p>Bilingual Arabic and English catalogue for commercial kitchen equipment: 75 products across 14 categories, a Sanity studio the client uses without a developer, deployed on Cloudflare Workers.</p>
+      <span class="more">Visit the site</span>
+    </a>
+    <a class="card" href="https://nova-perfumes.novaperfumes.workers.dev">
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Cloudflare</span></div>
+      <h3>NOVA</h3>
+      <p>Perfume brand storefront: product pages, a cart and orders, with order notifications wired through to the brand inbox.</p>
+      <span class="more">Visit the store</span>
+    </a>
+    <a class="card" href="https://www.shadel.net">
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Sanity</span></div>
+      <h3>Shadel</h3>
+      <p>A project I worked on and shipped for a Cairo industrial brand: CMS-driven product catalogue, project gallery, search, and a mobile layout rebuilt from the ground up.</p>
+      <span class="more">Visit the site</span>
+    </a>
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <h2>What I am building now</h2>
+    <p style="color:var(--muted);margin:0">More is in progress — a credit ledger for a trader who sells on account, a restaurant chain operations tool, and a set of smaller tools around testing and product analytics. Each one goes up here once it actually runs.</p>
+  </div>
 </div></section>
+
 <footer><div class="wrap"><div class="foot"><div class="small">Cairo · EET (UTC+2)<br>© 2026 Hossam Sultan</div></div></div></footer>
-<script>
-fetch('data/projects.json').then(r=>r.json()).then(list=>{
- document.getElementById('road-body').innerHTML=list.map(p=>`<tr>
-  <td class="num">${String(p.n).padStart(2,'0')}</td>
-  <td><b style="font-weight:500">${p.name}</b> — <span style="color:#c6ccd4">${p.title}</span><div style="color:var(--muted);font-size:13px;margin-top:2px">${p.blurb}</div></td>
-  <td class="hide-sm mono" style="color:var(--muted)">${p.disc}</td>
-  <td><span class="state ${p.status}">${p.status}</span></td></tr>`).join('');
-});
-</script></body></html>
+</body></html>
