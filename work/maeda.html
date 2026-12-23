@@ -15,7 +15,7 @@
   <div class="case-meta">
     <div><span>Role</span><b>Product, build, tests, analysis</b></div>
     <div><span>Stack</span><b>Node 22, SQLite, server-rendered HTML</b></div>
-    <div><span>Tests</span><b>84 passing, 11 files</b></div>
+    <div><span>Tests</span><b>105 passing, 15 files</b></div>
     <div><span>Demo</span><b>Public demo opening</b></div>
   </div>
 </div></header>
@@ -33,11 +33,15 @@
   <h3>Bookings and the door</h3>
   <p>A day book per branch that picks the smallest free table that fits, holds it for ninety minutes, and refuses a clash by naming it. A walk-in queue with position, real wait, quoted wait and the day's true average. Seated, no-show and cancelled are states with rules behind them, not labels.</p>
   <h3>Stock and purchasing</h3>
-  <p>Warehouses per branch, every item in its own unit, a balance per warehouse and a reorder level. Every movement recorded: purchase, sale, return, waste, transfer, count. Transfers leave the source and arrive on receipt, counts adjust the difference, waste is booked at cost. Purchase orders, receipts that raise stock and update average cost, and what is owed to each supplier with ageing.</p>
+  <p>Warehouses per branch, every item in its own unit, a balance per warehouse and a reorder level. Every movement recorded: purchase, sale, return, waste, transfer, count. Transfers leave the source and arrive on receipt, counts adjust the difference and keep their variance history, waste is booked at cost. Purchase orders, receipts that raise stock and update average cost, what was paid for each item and when the price moved, and what is owed to each supplier with ageing.</p>
   <h3>Staff</h3>
   <p>A week grid with the server refusing overlapping shifts, per-day coverage warnings when a day has no cashier or no kitchen, and planned hours against clocked hours per person. The time clock runs on the same data.</p>
   <h3>Money and tax</h3>
   <p>Shifts with a float, pay-ins and pay-outs, cash expenses and supplier payments, and the expected drawer computed from actual movement so the variance is recorded against whoever closed. Expenses by category, an income statement with food cost percentage, and a VAT summary ready for the accountant.</p>
+  <h3>Bringing the lists in</h3>
+  <p>A restaurant arrives with a menu in Excel and stock in someone's head. The import takes a CSV for either, runs a preview that names every problem by line number, and writes nothing until the owner confirms.</p>
+  <h3>Targets</h3>
+  <p>A monthly sales target per branch with a food-cost and labour ceiling, compared with reality every day: pacing against the days elapsed, and a plain line when the sales are behind or a cost is over the ceiling.</p>
   <h3>E-invoice</h3>
   <p>An export per invoice for any date range using the Egyptian Tax Authority's published field names, as JSON or CSV. The page shows the arithmetic on its face: net + service + VAT = total, with every invoice marked as balancing when its lines reconcile. It is labelled a demo export with synthetic data, because signing and submission need the client's own certificate.</p>
 
@@ -58,14 +62,16 @@
       <figcaption>Menu prices · cost and margin per item, bulk repricing</figcaption></figure>
     <figure><img src="../assets/shots/maeda-einvoice.webp" alt="E-invoice export page listing invoices with net, service, VAT and total">
       <figcaption>E-invoice export · every invoice reconciling on its face</figcaption></figure>
+    <figure><img src="../assets/shots/maeda-targets.webp" alt="Monthly targets page with the sales target, food cost and labour ceilings, and pacing against the days elapsed">
+      <figcaption>Targets · the month against the pace it needs</figcaption></figure>
   </div>
 
   <h2>The four disciplines</h2>
   <div class="split">
     <div class="panel"><b>Engineering</b><p>Node 22 and SQLite with zero runtime dependencies and no build step in production: the repository runs as it sits. Server-rendered HTML, a service layer per domain, and a schema that keeps the tenant boundary explicit.</p></div>
-    <div class="panel"><b>Testing</b><p>84 tests across 11 files on the Node test runner: sales and money maths, modifiers, reservations, rota, stock operations, analytics, routes and HTTP. They run in about half a minute and they are the reason the pricing and VAT paths can be changed without fear.</p></div>
+    <div class="panel"><b>Testing</b><p>105 tests across 15 files on the Node test runner: sales and money maths, modifiers, reservations, rota, stock operations, CSV import, targets, analytics, routes and HTTP. They run in about half a minute and they are the reason the pricing and VAT paths can be changed without fear.</p></div>
     <div class="panel"><b>Product</b><p>A competitor study, a market study and a competitive matrix written before the build, then the scope decisions that followed from them, including what a small restaurant does not need and what it cannot live without.</p></div>
-    <div class="panel"><b>Data</b><p>A data library of nineteen reports, each with the question it answers, the SQL that actually runs, a T-SQL twin for an accountant on SQL Server, and who may run it. Fourteen reports across the app export CSV.</p></div>
+    <div class="panel"><b>Data</b><p>A data library of twenty reports, each with the question it answers, the SQL that actually runs, a T-SQL twin for an accountant on SQL Server, and who may run it. Sixteen reports across the app export CSV.</p></div>
   </div>
 
   <h2>Why it is built this way</h2>
