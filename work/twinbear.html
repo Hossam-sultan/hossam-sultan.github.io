@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin Bear, clothing store back office — Hossam Sultan</title>
+<meta name="description" content="The back office of a kids clothing shop: products, orders, stock, shipments, returns and the money, in Arabic and English. Next.js and Firebase.">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<nav><div class="wrap"><a class="brand" href="../index.html">Hossam<b>.</b>Sultan</a>
+<ul><li><a href="../index.html#work">Projects</a></li><li><a href="../roadmap.html">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap">
+  <div class="eyebrow"><span class="dot"></span><span class="mono">Retail operations · Next.js 14 · Firebase</span></div>
+  <h1>Twin Bear</h1>
+  <p class="lede">The back office of a kids clothing shop, in one place: what is in stock, what was ordered, what was sent, what came back, and what the month actually earned.</p>
+  <div class="links">
+    <a class="btn solid" href="https://clothing-ecommerce-system.vercel.app">Open the live app</a>
+    <a class="btn" href="https://github.com/Hossam-sultan/clothing-ecommerce-system">Source</a>
+  </div>
+  <div class="case-meta">
+    <div><span>Role</span><b>Product, build</b></div>
+    <div><span>Stack</span><b>Next.js 14, TypeScript, Firebase (Auth, Firestore, Storage)</b></div>
+    <div><span>Screens</span><b>Seven, behind a login</b></div>
+    <div><span>Live</span><b>Deployed on Vercel</b></div>
+  </div>
+</div></header>
+
+<section><div class="wrap prose">
+  <h2>The problem</h2>
+  <p>A shop that sells kids clothing through Instagram and WhatsApp keeps the business in three places: the orders in the chat, the stock in the shop's head, and the money in a notebook. Nothing reconciles. Stock is sold twice because nobody wrote down the last sale, a return goes back on the shelf with no record, and the only profit figure is a guess made at the end of the month.</p>
+
+  <h2>What it does</h2>
+  <h3>Products and stock</h3>
+  <p>Products with a SKU, a size, a category, a sell price and a cost price, and an image uploaded to Firebase Storage. Stock is a number that only moves through a recorded reason: an order takes it down, a return puts it back, a manual adjustment is allowed with a note. Every movement lands in an inventory log with the quantity before and after, who did it and which order it belonged to, and the stock writes run inside Firestore transactions so two people selling the last item cannot both win.</p>
+  <h3>Orders and shipments</h3>
+  <p>A multi-item order with the customer's name, phone and address, priced per line with both the sell price and the cost price kept, because profit per order needs both. The status runs created, preparing, shipped, out for delivery, delivered, and every change keeps who made it and when. A shipment carries the company and a tracking number.</p>
+  <h3>Returns</h3>
+  <p>A partial or a full return against the original order, with the returned quantity per line, the stock restored, and the order's status updated to reflect it. The finance page counts a partially returned order at what was actually kept.</p>
+  <h3>The money</h3>
+  <p>A finance screen for the owner only: revenue and profit from delivered orders, with profit net of the cost of the goods, the shipping cost and the other expenses on that order, plus expenses recorded by category. The dashboard shows the same numbers next to stock and orders, so the month is one glance rather than a spreadsheet.</p>
+  <h3>Two languages, two roles</h3>
+  <p>Arabic and English across every screen, with the whole layout flipping to right-to-left when Arabic is chosen, and the choice remembered per device. Admins manage products and see the money; employees take orders and move stock without being able to delete a product or open the finance screen.</p>
+
+  <div class="gallery">
+    <figure class="wide"><img src="../assets/shots/twinbear-dashboard.png" alt="Twin Bear dashboard: total products, orders, returns, low stock, recent orders with their status, and the low stock alert">
+      <figcaption>Dashboard · products, orders, returns and low stock, with the admin money cards</figcaption></figure>
+  </div>
+
+  <h2>The four disciplines</h2>
+  <div class="split">
+    <div class="panel"><b>Engineering</b><p>Next.js 14 App Router with TypeScript throughout, Firestore as the only store, and real-time lists through snapshot listeners so a second till sees a new order without a refresh. Stock changes go through transactions, the money maths lives in one place per screen, and the auth guard sits on the dashboard layout rather than on each page.</p></div>
+    <div class="panel"><b>Testing</b><p>This one is the exception in my own work and I would rather say so than dress it up: there is no automated suite. The rules that matter are exactly the ones a suite would pin down first, stock never going negative on a concurrent sale, a return restoring the right quantity, an employee being refused the finance screen, and money rounding on a line with a discount.</p></div>
+    <div class="panel"><b>Product</b><p>Deliberately a back office, not a shop: no storefront, no cart, no payment. The shop already sells through Instagram and WhatsApp, so the gap was never a checkout, it was everything after the message. The scope table says the same thing about why there is no customer account, no loyalty scheme and no multi-currency yet.</p></div>
+    <div class="panel"><b>Data</b><p>What the finance screen can answer today: revenue and profit per delivered order, cost of shipping against the sale, expenses by category, and the stock that is close to running out. What it cannot yet answer honestly is anything about a period, because there is no closing or reporting period, only the running total.</p></div>
+  </div>
+
+  <h2>What I would do next</h2>
+  <p>Write the test suite first, starting with the stock transaction and the return path. Then enforce the admin and employee split in the Firestore rules themselves, so the boundary holds at the database and not only in the interface. After that: a period close with a report for the month, multi-currency for the shop's imports, and an import for the order history that still lives in WhatsApp.</p>
+
+  <p style="margin-top:36px"><a class="btn" href="../roadmap.html">Back to the work</a></p>
+</div></section>
+
+<footer><div class="wrap"><div class="foot"><div class="small">Cairo · EET (UTC+2)<br>© 2026 Hossam Sultan</div></div></div></footer>
+</body></html>
