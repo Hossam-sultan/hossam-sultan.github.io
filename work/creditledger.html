@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreditLedger — Hossam Sultan</title>
+<meta name="description" content="Credit sales and receivables for a trader who sells on account: stock, credit limits, instalments, ageing, late fees, a double-entry ledger with trial balance, and a vendor portal.">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<nav><div class="wrap"><a class="brand" href="../index.html">Hossam<b>.</b>Sultan</a>
+<ul><li><a href="../index.html#work">Projects</a></li><li><a href="../roadmap.html">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap">
+  <div class="eyebrow"><span class="dot"></span><span class="mono">Trade and finance · Next.js · TypeScript</span></div>
+  <h1>CreditLedger</h1>
+  <p class="lede">Credit sales, receivables and the books, for the trader who sells on account and currently keeps it in a notebook.</p>
+  <div class="links">
+    <a class="btn" href="../roadmap.html">Back to the work</a>
+  </div>
+  <div class="case-meta">
+    <div><span>Role</span><b>Product, build, tests, analysis</b></div>
+    <div><span>Stack</span><b>Next.js, TypeScript, SQL</b></div>
+    <div><span>Demo</span><b>Public demo opening</b></div>
+  </div>
+</div></header>
+
+<section><div class="wrap prose">
+  <h2>The problem</h2>
+  <p>A building-materials trader in Cairo sells most of the stock on credit: a contractor takes twenty bags of cement today and pays over three months. The notebook records the sale and forgets the rest. Two things go wrong every month. The credit limit is forgotten, so a customer who already owes twenty thousand gets another fifteen of stock. And the instalment that was due three weeks ago is only noticed when the customer comes back for more. Profit per sale is a guess, because the cost of the stock sold is never subtracted.</p>
+  <p>Then the accountant arrives at the end of the year and asks for the ledger. The notebook is not one.</p>
+
+  <h2>What it does</h2>
+  <h3>Credit control</h3>
+  <p>Customers with a limit, and a sale refused the moment the financed amount would take them past it, with the remaining credit named in the error. A sale that lands exactly on the limit is accepted. Stock is drawn down only when the sale succeeds.</p>
+  <h3>Instalments and ageing</h3>
+  <p>A financed amount splits into equal monthly instalments with the last one absorbing the rounding remainder, so the schedule always sums to the financed amount to the piaster. A payment can never exceed the instalment it is applied to. Ageing runs in the buckets a collector actually uses: current, 1 to 30, 31 to 60, 61 to 90, and past 90 days, computed from the due date. Late fees are recorded against the instalment they belong to.</p>
+  <h3>The books</h3>
+  <p>Every sale, payment and stock movement posts to a double-entry general ledger, so the trial balance balances by construction rather than by a spreadsheet check at the end. Profit and loss and the balance sheet are read off the same postings, which means the receivables figure on the balance sheet and the ageing report are the same number.</p>
+  <h3>Collecting</h3>
+  <p>Payment reminders for what is due and what is late, CSV import for the customer list and the opening balances a trader already has, and a vendor portal where the customer signs in and sees their own statement, their next instalment and their balance, and nothing else.</p>
+  <h3>What the sale earned</h3>
+  <p>Profit per sale is the sale price minus the cost at the time of sale, per line, summed. The dashboard reports profit on credit sales rather than revenue, because revenue on a sale that will not be collected is a story.</p>
+
+  <div class="gallery">
+    <figure class="wide"><div class="fshot-empty" style="border-style:dashed"><b>Screenshots next</b><span>Receivables ageing, the ledger and the books go up with the public demo.</span></div></figure>
+  </div>
+
+  <h2>The four disciplines</h2>
+  <div class="split">
+    <div class="panel"><b>Engineering</b><p>Next.js and TypeScript with the money maths in one place, a repository boundary so the in-memory demo store and a real database are the same code path, and posting functions that refuse an unbalanced entry.</p></div>
+    <div class="panel"><b>Testing</b><p>Unit tests over money maths, credit control, instalment rounding and receivables, plus a written test plan and a defect log of the bugs found and fixed while building. The rounding remainder and the credit-limit boundary are the two places a bug would cost real money, so they are the two most tested.</p></div>
+    <div class="panel"><b>Product</b><p>A product brief with users, four user stories and acceptance criteria, and the scope decisions with their reasoning, including why interest is deliberately absent: the tool records what was agreed, it does not price credit.</p></div>
+    <div class="panel"><b>Data</b><p>What the ageing report and the profit figure say, and the collection policy they support. The honest finding is written down too: reminders change when money arrives, not whether it arrives.</p></div>
+  </div>
+
+  <h2>What I would do next</h2>
+  <p>Move the store to Postgres and put the ledger behind a database transaction, add a statement PDF the trader can send on WhatsApp, and let the vendor portal take a payment promise with a date so the ageing report knows what is expected.</p>
+
+  <p style="margin-top:36px"><a class="btn" href="../roadmap.html">Back to the work</a></p>
+</div></section>
+
+<footer><div class="wrap"><div class="foot"><div class="small">Cairo · EET (UTC+2)<br>© 2026 Hossam Sultan</div></div></div></footer>
+</body></html>

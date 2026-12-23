@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maeda, Restaurant OS — Hossam Sultan</title>
+<meta name="description" content="A complete restaurant management system that runs on one machine inside the restaurant, with no internet: POS, kitchen display, bookings, stock, purchasing, rota, e-invoice, forecast and reports.">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<nav><div class="wrap"><a class="brand" href="../index.html">Hossam<b>.</b>Sultan</a>
+<ul><li><a href="../index.html#work">Projects</a></li><li><a href="../roadmap.html">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap">
+  <div class="eyebrow"><span class="dot"></span><span class="mono">Restaurant operations · Node 22 · SQLite · offline</span></div>
+  <h1>Maeda</h1>
+  <p class="lede">A restaurant management system that runs on one machine in the back office, with no internet and no monthly bill. The floor, the kitchen, the store room, the rota and the accountant's month, in one program.</p>
+  <div class="links">
+    <a class="btn" href="../roadmap.html">Back to the work</a>
+  </div>
+  <div class="case-meta">
+    <div><span>Role</span><b>Product, build, tests, analysis</b></div>
+    <div><span>Stack</span><b>Node 22, SQLite, server-rendered HTML</b></div>
+    <div><span>Tests</span><b>84 passing, 11 files</b></div>
+    <div><span>Demo</span><b>Public demo opening</b></div>
+  </div>
+</div></header>
+
+<section><div class="wrap prose">
+  <h2>The problem</h2>
+  <p>A restaurant of any size runs on four or five programs that do not talk to each other: a till, a spreadsheet for stock, a paper book for bookings, a WhatsApp group for the rota, and the accountant's own file at the end of the month. The numbers never agree, and the owner finds out about the gap a month late.</p>
+  <p>The other half of the problem is the internet. A kitchen cannot stop serving because the connection dropped, and a small restaurant should not pay a subscription per terminal to find out its own food cost. So this runs on one machine, on the local network, with a SQLite file for data and no service to renew.</p>
+
+  <h2>What it does</h2>
+  <h3>The floor and the till</h3>
+  <p>Dine-in, takeaway, delivery and QR orders; tables with live status. Discounts on the bill or on a single line, service and VAT, guest counts, cash rounding, split payment across cash and card, and a credit sale against a customer account that is refused the moment it passes the limit. Void an unpaid order, take a return on a paid one. 80mm receipts and an end-of-shift Z report.</p>
+  <h3>The kitchen</h3>
+  <p>A kitchen display per line: new, preparing, ready, served, with the table and the time since the order landed. Options and modifiers nest, so "add cheese" can open its own question about which cheese, and the server refuses a parent choice without its required child.</p>
+  <h3>Bookings and the door</h3>
+  <p>A day book per branch that picks the smallest free table that fits, holds it for ninety minutes, and refuses a clash by naming it. A walk-in queue with position, real wait, quoted wait and the day's true average. Seated, no-show and cancelled are states with rules behind them, not labels.</p>
+  <h3>Stock and purchasing</h3>
+  <p>Warehouses per branch, every item in its own unit, a balance per warehouse and a reorder level. Every movement recorded: purchase, sale, return, waste, transfer, count. Transfers leave the source and arrive on receipt, counts adjust the difference, waste is booked at cost. Purchase orders, receipts that raise stock and update average cost, and what is owed to each supplier with ageing.</p>
+  <h3>Staff</h3>
+  <p>A week grid with the server refusing overlapping shifts, per-day coverage warnings when a day has no cashier or no kitchen, and planned hours against clocked hours per person. The time clock runs on the same data.</p>
+  <h3>Money and tax</h3>
+  <p>Shifts with a float, pay-ins and pay-outs, cash expenses and supplier payments, and the expected drawer computed from actual movement so the variance is recorded against whoever closed. Expenses by category, an income statement with food cost percentage, and a VAT summary ready for the accountant.</p>
+  <h3>E-invoice</h3>
+  <p>An export per invoice for any date range using the Egyptian Tax Authority's published field names, as JSON or CSV. The page shows the arithmetic on its face: net + service + VAT = total, with every invoice marked as balancing when its lines reconcile. It is labelled a demo export with synthetic data, because signing and submission need the client's own certificate.</p>
+
+  <div class="gallery">
+    <figure class="wide"><img src="../assets/shots/maeda-dashboard.webp" alt="Dashboard with sales, food cost, net profit, stock value, bookings, the door queue and a fourteen-day trend">
+      <figcaption>Dashboard · today against the period, the drawer, stock, bookings and the door</figcaption></figure>
+    <figure><img src="../assets/shots/maeda-pos.webp" alt="Point of sale with the menu on the left and a new order panel on the right">
+      <figcaption>Point of sale · one tap to open a dine-in order</figcaption></figure>
+    <figure><img src="../assets/shots/maeda-kitchen.webp" alt="Kitchen display with two tickets and their lines">
+      <figcaption>Kitchen display · tickets advance per line</figcaption></figure>
+    <figure><img src="../assets/shots/maeda-stock.webp" alt="Stock page with value, item count, reorder warnings and the item table">
+      <figcaption>Stock · value, reorder level, movements per item</figcaption></figure>
+    <figure><img src="../assets/shots/maeda-reservations.webp" alt="Bookings and waitlist page with the day's bookings and the door queue">
+      <figcaption>Bookings and the door queue · real waits against quoted</figcaption></figure>
+    <figure><img src="../assets/shots/maeda-rota.webp" alt="Staff rota week grid with hours per employee">
+      <figcaption>Rota · the week grid and hours per person</figcaption></figure>
+    <figure><img src="../assets/shots/maeda-prices.webp" alt="Menu prices page with bulk percentage change and margin per item">
+      <figcaption>Menu prices · cost and margin per item, bulk repricing</figcaption></figure>
+    <figure><img src="../assets/shots/maeda-einvoice.webp" alt="E-invoice export page listing invoices with net, service, VAT and total">
+      <figcaption>E-invoice export · every invoice reconciling on its face</figcaption></figure>
+  </div>
+
+  <h2>The four disciplines</h2>
+  <div class="split">
+    <div class="panel"><b>Engineering</b><p>Node 22 and SQLite with zero runtime dependencies and no build step in production: the repository runs as it sits. Server-rendered HTML, a service layer per domain, and a schema that keeps the tenant boundary explicit.</p></div>
+    <div class="panel"><b>Testing</b><p>84 tests across 11 files on the Node test runner: sales and money maths, modifiers, reservations, rota, stock operations, analytics, routes and HTTP. They run in about half a minute and they are the reason the pricing and VAT paths can be changed without fear.</p></div>
+    <div class="panel"><b>Product</b><p>A competitor study, a market study and a competitive matrix written before the build, then the scope decisions that followed from them, including what a small restaurant does not need and what it cannot live without.</p></div>
+    <div class="panel"><b>Data</b><p>A data library of nineteen reports, each with the question it answers, the SQL that actually runs, a T-SQL twin for an accountant on SQL Server, and who may run it. Fourteen reports across the app export CSV.</p></div>
+  </div>
+
+  <h2>Why it is built this way</h2>
+  <p>One process, one file, one machine. Backups are a script the owner runs, not a cloud feature. The Arabic and English interface is a switch on the same page, because the same restaurant has a manager reading English and a cashier reading Arabic. Nothing needs a build pipeline, so the version running in the restaurant is the version in the repository.</p>
+
+  <h2>What I would do next</h2>
+  <p>Branch-to-branch sync for owners with two locations, a kitchen printer fallback for the days the display machine dies, and a real integration test against the ETA sandbox once a client has a certificate to sign with.</p>
+
+  <p style="margin-top:36px"><a class="btn" href="../roadmap.html">Back to the work</a></p>
+</div></section>
+
+<footer><div class="wrap"><div class="foot"><div class="small">Cairo · EET (UTC+2)<br>© 2026 Hossam Sultan</div></div></div></footer>
+</body></html>

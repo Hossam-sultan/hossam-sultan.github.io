@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClinicFlow — Hossam Sultan</title><link rel="stylesheet" href="../assets/site.css"></head><body>
+<nav><div class="wrap"><a class="brand" href="../index.html">Hossam<b>.</b>Sultan</a>
+<ul><li><a href="../index.html#work">Projects</a></li><li><a href="../roadmap.html">Work</a></li><li><a href="../index.html#how">How I work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap">
+  <div class="eyebrow"><span class="dot"></span><span class="mono">Health · Next.js 15 · TypeScript</span></div>
+  <h1>ClinicFlow</h1>
+  <p class="lede">Online booking for a two-chair dental practice, built on each dentist&rsquo;s real availability, with a reminder queue aimed at the appointments that actually go missing.</p>
+  <div class="links">
+    <a class="btn solid" href="https://clinicflow-hossam-sultans-projects.vercel.app/">Open the live app</a>
+    <a class="btn" href="https://github.com/Hossam-sultan/clinicflow">Source</a>
+  </div>
+  <div class="case-meta">
+    <div><span>Role</span><b>Everything: product, build, tests, analysis</b></div>
+    <div><span>Stack</span><b>Next.js 15, TypeScript, server actions</b></div>
+    <div><span>Tests</span><b>13 passing</b></div>
+  </div>
+</div></header>
+
+<section><div class="wrap prose">
+  <h2>The problem</h2>
+  <p>A practice that books by phone cannot see a dentist&rsquo;s real free time without walking down the corridor, so double bookings happen and gaps sit empty. The expensive failure is the no-show: a prepared surgery, a booked chair, nobody arrives.</p>
+
+  <h2>What it does</h2>
+  <p>A patient picks a treatment, a dentist and a day, and sees only slots that are genuinely free. A slot exists if it fits the shift, misses the break, does not clash with a booking and is at least two hours away. Nothing is stored as &ldquo;free&rdquo;, so availability cannot go stale.</p>
+  <p>Every booking gets a 48-hour and a 3-hour reminder. A booking made inside 48 hours does not get a stale reminder &mdash; it is marked skipped &mdash; and cancelling the appointment cancels its pending reminders. Reception sees the day&rsquo;s list, marks arrivals and no-shows, and the queue follows.</p>
+
+  <div class="kpi">
+    <div><b>13</b><span>tests passing</span></div>
+    <div><b>2h</b><span>booking lead time</span></div>
+    <div><b>48h + 3h</b><span>reminder schedule</span></div>
+    <div><b>5</b><span>routes</span></div>
+  </div>
+
+  <div class="gallery">
+    <figure class="wide"><img src="../assets/shots/clinicflow.webp" alt="ClinicFlow booking page: treatment, dentist, day and available times">
+      <figcaption>Booking · treatment, dentist, then only the slots that are genuinely free</figcaption></figure>
+  </div>
+
+  <h2>The four disciplines</h2>
+  <div class="split">
+    <div class="panel"><b>Engineering</b><p>Availability engine, booking rules, reminder queue, reception workflow and analysis page. Server actions, no client state library, typed end to end.</p></div>
+    <div class="panel"><b>Testing</b><p>13 vitest tests across availability, booking, reminders and analysis. A written test plan and a defect log with three bugs found and fixed while building.</p></div>
+    <div class="panel"><b>Product</b><p>Four user stories with acceptance criteria, a scope table with the reasoning for each cut, and an explicit not-in-v1 list.</p></div>
+    <div class="panel"><b>Data</b><p>No-show rate by lead time and by hour, reminded versus not, chair hours lost &mdash; and the reminder policy those numbers justify.</p></div>
+  </div>
+
+  <h2>What the analysis changed</h2>
+  <p>Lead time is the strongest signal: bookings made more than two weeks ahead miss at roughly double the rate of bookings made within two days. Late-afternoon slots are worse than mornings. So the 48-hour reminder carries the reschedule link &mdash; it targets both risky groups at once &mdash; and chasing same-week morning bookings, which is what reception instinctively does, is the lowest-value use of their time.</p>
+  <p>The reminder effect in the data is observational, not a controlled test, and the write-up says so. The honest next step is an A/B test with reminders switched off for a random half, which the queue already makes possible.</p>
+
+  <h2>What I would do next</h2>
+  <p>Swap the in-memory store for Postgres (one file), add a concurrency test for two tabs booking the same slot, and wire the queue to WhatsApp Business so the reminders actually leave.</p>
+</div></section>
+
+<footer><div class="wrap"><div class="foot"><div><a class="btn" href="../index.html#work">Back to the work</a></div><div class="small">© 2026 Hossam Sultan</div></div></div></footer>
+</body></html>

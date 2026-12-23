@@ -1,27 +1,53 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Work — Hossam Sultan</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<title>Work — Hossam Sultan</title>
+<meta name="description" content="Everything I have built that exists and runs: a restaurant system, a credit ledger, a clinic booking app, a storefront, a product catalogue and a company site.">
+<link rel="stylesheet" href="assets/site.css"></head><body>
 <nav><div class="wrap"><a class="brand" href="index.html">Hossam<b>.</b>Sultan</a>
-<ul><li><a href="index.html#work">Projects</a></li><li><a href="roadmap.html">Work</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></nav>
+<ul><li><a href="index.html#work">Projects</a></li><li><a href="roadmap.html">Work</a></li><li><a href="index.html#how">How I work</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></nav>
 
 <section><div class="wrap">
-  <div class="sec-head"><h2>Work</h2><span class="mono">live, and built by me</span></div>
-  <p style="max-width:66ch;color:var(--muted);margin:-14px 0 30px">Only what exists and runs. Each entry links to the thing itself, and where the code is mine, to its tests — a project without a test suite is not finished.</p>
+  <div class="sec-head"><h2>Work</h2><span class="mono">built, tested, running</span></div>
+  <p style="max-width:66ch;color:var(--muted);margin:-14px 0 30px">Everything here exists and runs. Where the code is mine, the tests are linked: a project without a test suite is not finished. Maeda and CreditLedger are private builds sold to the business that runs them, so the code stays closed and the demo is the door in.</p>
+
+  <a class="feature" href="work/maeda.html">
+    <div class="fbody">
+      <div><span class="tag demo">Demo opening</span><span class="tag">Node</span><span class="tag">SQLite</span><span class="tag">Offline</span></div>
+      <h3>Maeda — Restaurant OS</h3>
+      <p>The whole restaurant on one machine with no internet: POS, kitchen display, bookings and the door queue, stock and purchasing, the rota and the clock, gift cards, split and per-seat bills, e-invoice export, forecast, fourteen reports and a library of nineteen SQL reports. Arabic and English.</p>
+      <ul class="specs"><li>84 tests</li><li>zero runtime dependencies</li><li>self-hosted</li><li>private build</li></ul>
+      <span class="more">Case study</span>
+    </div>
+    <div class="fshot"><img src="assets/shots/maeda-dashboard.webp" alt="Maeda dashboard with sales, food cost, profit, stock value and a fourteen-day trend"></div>
+  </a>
+
+  <a class="feature" href="work/creditledger.html">
+    <div class="fbody">
+      <div><span class="tag demo">Demo opening</span><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
+      <h3>CreditLedger</h3>
+      <p>Credit sales and receivables for a trader who sells on account: stock, credit limits, instalments, ageing and late fees, a double-entry ledger with trial balance, profit and loss and balance sheet, reminders, CSV import and a vendor portal.</p>
+      <ul class="specs"><li>double-entry ledger</li><li>trial balance</li><li>vendor portal</li><li>private build</li></ul>
+      <span class="more">Case study</span>
+    </div>
+    <div class="fshot"><div class="fshot-empty"><b>Screenshots next</b><span>Receivables ageing, the ledger and the books, up with the public demo.</span></div></div>
+  </a>
 
   <div class="grid-2">
-
     <div class="card">
-      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
-      <h3>ClinicFlow</h3>
+      <a class="thumb" href="work/clinicflow.html"><img src="assets/shots/clinicflow.webp" alt="ClinicFlow booking page: treatment, dentist and available times"></a>
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">13 tests</span></div>
+      <h3><a href="work/clinicflow.html">ClinicFlow</a></h3>
       <p>Dental clinic booking built on each dentist's real availability, with a 48-hour and 3-hour reminder queue and a dashboard showing which bookings go missing.</p>
       <div class="cardlinks">
         <a class="btn" href="https://clinicflow-hossam-sultans-projects.vercel.app/">Live app</a>
         <a class="btn" href="https://github.com/Hossam-sultan/clinicflow/blob/main/tests/engine.test.ts">13 tests</a>
+        <a class="btn" href="work/clinicflow.html">Case study</a>
       </div>
     </div>
 
     <div class="card">
-      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Cloudflare</span></div>
-      <h3>NOVA</h3>
+      <a class="thumb" href="https://nova-perfumes.novaperfumes.workers.dev"><img src="assets/shots/nova.webp" alt="NOVA storefront home page"></a>
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Cloudflare</span><span class="tag">64 tests</span></div>
+      <h3><a href="https://nova-perfumes.novaperfumes.workers.dev">NOVA</a></h3>
       <p>Perfume brand storefront: product pages, a cart and orders, with order notifications wired through to the brand inbox. Cart pricing, money formatting and form validation are covered by tests.</p>
       <div class="cardlinks">
         <a class="btn" href="https://nova-perfumes.novaperfumes.workers.dev">Visit the store</a>
@@ -29,27 +55,35 @@
       </div>
     </div>
 
-    <a class="card" href="https://www.generaltrade-eg.com/ar">
+    <div class="card">
+      <a class="thumb" href="https://www.generaltrade-eg.com/en">
+<img src="assets/shots/generaltrade.webp" alt="General Trade catalogue home page in English"></a>
       <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Sanity</span><span class="tag">Cloudflare</span></div>
-      <h3>General Trade</h3>
+      <h3><a href="https://www.generaltrade-eg.com/en">General Trade</a></h3>
       <p>Bilingual Arabic and English catalogue for commercial kitchen equipment: 75 products across 14 categories, a Sanity studio the client uses without a developer, deployed on Cloudflare Workers.</p>
       <span class="more">Visit the site</span>
-    </a>
+    </div>
 
-    <a class="card" href="https://www.shadel.net">
+    <div class="card">
+      <a class="thumb" href="https://www.shadel.net"><img src="assets/shots/shadel.webp" alt="Shadel home page"></a>
       <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Sanity</span></div>
-      <h3>Shadel</h3>
+      <h3><a href="https://www.shadel.net">Shadel</a></h3>
       <p>A project I worked on and shipped for a Cairo industrial brand: CMS-driven product catalogue, project gallery, search, and a mobile layout rebuilt from the ground up.</p>
       <span class="more">Visit the site</span>
-    </a>
-
+    </div>
   </div>
 
   <div class="card" style="margin-top:24px">
-    <h2>What I am building now</h2>
-    <p style="color:var(--muted);margin:0">More is in progress — a credit ledger for a trader who sells on account, a restaurant chain operations tool, and a set of smaller tools around testing and product analytics. Each one goes up here once it actually runs.</p>
+    <h2 style="font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 10px">What I am building now</h2>
+    <p style="color:var(--muted);margin:0">Two more systems are in progress, plus smaller tools around testing and product analytics. Each one goes up here as it runs, not when it is finished being interesting.</p>
   </div>
 </div></section>
 
-<footer><div class="wrap"><div class="foot"><div class="small">Cairo · EET (UTC+2)<br>© 2026 Hossam Sultan</div></div></div></footer>
+<footer><div class="wrap"><div class="foot"><div><a class="btn" href="index.html#work">Back to the work</a></div><div class="small">Cairo · EET (UTC+2)<br>© 2026 Hossam Sultan</div></div></div></footer>
+
+<script>
+document.querySelectorAll("section .card, section .feature, section .sec-head").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=((i%4)*60)+"ms";});
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
 </body></html>

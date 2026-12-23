@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hossam Sultan — Software Engineer</title>
-<meta name="description" content="Software engineer in Cairo. React and Next.js, contract testing, product decisions and data analysis — all four in every project.">
+<meta name="description" content="Software engineer in Cairo. I build web products and the systems that run a business: React and Next.js, tested properly, with the product reasoning and the data analysis behind them.">
 <meta property="og:title" content="Hossam Sultan — Software Engineer">
 <meta property="og:description" content="I build web products, test them properly, decide what to build first, and measure what happened.">
 <link rel="stylesheet" href="assets/site.css">
@@ -22,7 +22,7 @@
 <header class="hero"><div class="wrap">
   <div class="eyebrow"><span class="dot"></span><span class="mono">Cairo · open to work · remote</span></div>
   <h1>Hossam Sultan</h1>
-  <p class="lede">I build web products in <b>React and Next.js</b>, test them hard enough to trust, decide what deserves building first, and measure what happened after release. Three years in production. <b>Every project here carries all four</b> — the software, the test evidence, the product reasoning, and the analysis.</p>
+  <p class="lede">I build web products in <b>React and Next.js</b>, and the systems a business runs on: a restaurant floor, a trader's ledger, a clinic's diary. Tested hard enough to trust, decided before they were built, measured after release. Three years in production. <b>Every project here carries all four</b>: the software, the test evidence, the product reasoning, and the analysis.</p>
   <div class="links">
     <a class="btn solid" href="#work">See the work</a>
     <a class="btn" href="cv/Hossam-Sultan-CV.pdf">Download CV</a>
@@ -32,44 +32,73 @@
   <div class="stats">
     <div class="stat"><b>3+</b><span>years shipping production web</span></div>
     <div class="stat"><b>4</b><span>disciplines in every repo</span></div>
+    <div class="stat"><b>84</b><span>tests in the restaurant system</span></div>
   </div>
 </div></header>
 
 <section id="work"><div class="wrap">
-  <div class="sec-head"><h2>Selected work</h2><span class="mono">01 — shipping now</span></div>
+  <div class="sec-head"><h2>Selected work</h2><span class="mono">01 — systems, then sites</span></div>
 
-  <a class="card work-main" href="https://clinicflow-hossam-sultans-projects.vercel.app/">
-    <div class="body">
-      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
-      <h3>ClinicFlow — dental clinic booking with reminders</h3>
-      <p>Online booking that respects each dentist's real availability, and a reminder queue that fires 48 hours and 3 hours before the appointment. Availability is derived, never stored, so it cannot go stale. Reception gets the day's list; the analysis page shows which bookings actually go missing.</p>
-      <span class="more">Open the live app</span>
+  <a class="feature" href="work/maeda.html">
+    <div class="fbody">
+      <div><span class="tag demo">Demo opening</span><span class="tag">Node</span><span class="tag">SQLite</span><span class="tag">Offline</span><span class="tag">Arabic + English</span></div>
+      <h3>Maeda — Restaurant OS</h3>
+      <p>A complete restaurant system that runs on one machine inside the restaurant, with no internet: point of sale, kitchen display, bookings and a walk-in queue, stock across warehouses, suppliers and purchase orders, the rota against real clock-ins, gift cards, split and per-seat billing, menu pricing with bulk repricing, an Egyptian e-invoice export, a seven-day sales forecast and fourteen reports. The code belongs to whoever runs it.</p>
+      <ul class="specs">
+        <li>84 tests</li>
+        <li>zero runtime dependencies</li>
+        <li>19 SQL reports in the data library</li>
+        <li>self-hosted</li>
+      </ul>
+      <span class="more">Read the case study</span>
     </div>
-    <div class="visual">
-      <div class="mono" style="margin-bottom:10px">the problem</div>
-      <div style="font-family:var(--serif);font-size:19px;line-height:1.35;color:#e8e6e1">A booked chair that nobody turns up for is the most expensive hour in a clinic.</div>
-      <div class="mono" style="margin-top:14px;color:var(--accent)">slots · reminders · no-show analysis</div>
-    </div>
+    <div class="fshot"><img src="assets/shots/maeda-dashboard.webp" alt="Maeda dashboard: today's sales, food cost, net profit, stock value, bookings and the door queue, with a fourteen-day sales trend"></div>
   </a>
 
-  <div class="grid-3">
-    <a class="card" href="https://www.shadel.net">
-      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Sanity</span></div>
-      <h3>Shadel</h3>
-      <p>A project I worked on and shipped for a Cairo industrial brand: CMS-driven product catalogue, project gallery, search, and a mobile layout rebuilt from the ground up.</p>
-      <span class="more">Visit the site</span>
+  <a class="feature" href="work/creditledger.html">
+    <div class="fbody">
+      <div><span class="tag demo">Demo opening</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Accounting</span></div>
+      <h3>CreditLedger — credit sales and receivables</h3>
+      <p>For the trader who sells on account and keeps it in a notebook. Stock, customers with credit limits, instalment schedules, ageing and late fees, a double-entry general ledger with trial balance, profit and loss and balance sheet, payment reminders, CSV import and a portal where the customer sees their own statement.</p>
+      <ul class="specs">
+        <li>double-entry ledger</li>
+        <li>trial balance</li>
+        <li>ageing and late fees</li>
+        <li>vendor portal</li>
+      </ul>
+      <span class="more">Read the case study</span>
+    </div>
+    <div class="fshot"><div class="fshot-empty"><b>Screenshots next</b><span>Ledger, receivables ageing and the books. They go up with the public demo.</span></div></div>
+  </a>
+
+  <div class="grid-2">
+    <a class="card" href="work/clinicflow.html">
+      <div class="thumb"><img src="assets/shots/clinicflow.webp" alt="ClinicFlow booking page: treatment, dentist and a day of genuinely free slots"></div>
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">13 tests</span></div>
+      <h3>ClinicFlow</h3>
+      <p>Clinic booking built on each dentist's real availability, with a 48-hour and 3-hour reminder queue, a reception view and a page showing which bookings actually go missing.</p>
+      <span class="more">Open the live app</span>
     </a>
-    <a class="card" href="https://www.generaltrade-eg.com/ar">
+    <a class="card" href="https://nova-perfumes.novaperfumes.workers.dev">
+      <div class="thumb"><img src="assets/shots/nova.webp" alt="NOVA storefront home page with a perfume bottle and the shop navigation"></div>
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Cloudflare</span><span class="tag">64 tests</span></div>
+      <h3>NOVA</h3>
+      <p>My own perfume brand's storefront: product pages, a cart and orders, with order notifications wired through to the brand inbox. Built and run by me, deployed on Cloudflare Workers.</p>
+      <span class="more">Visit the store</span>
+    </a>
+    <a class="card" href="https://www.generaltrade-eg.com/en">
+      <div class="thumb"><img src="assets/shots/generaltrade.webp" alt="General Trade home page in English, commercial kitchens in stainless steel"></div>
       <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Sanity</span><span class="tag">Cloudflare</span></div>
       <h3>General Trade</h3>
       <p>Bilingual Arabic and English catalogue for commercial kitchen equipment: 75 products across 14 categories, a Sanity studio the client uses without a developer, and a Cloudflare Workers deployment on the free tier.</p>
       <span class="more">Visit the site</span>
     </a>
-    <a class="card" href="https://nova-perfumes.novaperfumes.workers.dev">
-      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Cloudflare</span></div>
-      <h3>NOVA</h3>
-      <p>My own perfume brand's storefront: product pages, a cart and orders, with order notifications wired through to the brand inbox. Built and run by me, deployed on Cloudflare Workers.</p>
-      <span class="more">Visit the store</span>
+    <a class="card" href="https://www.shadel.net">
+      <div class="thumb"><img src="assets/shots/shadel.webp" alt="Shadel home page, stainless steel fabrication"></div>
+      <div><span class="tag live">Live</span><span class="tag">Next.js</span><span class="tag">Sanity</span></div>
+      <h3>Shadel</h3>
+      <p>A project I worked on and shipped for a Cairo industrial brand: CMS-driven product catalogue, project gallery, search, and a mobile layout rebuilt from the ground up.</p>
+      <span class="more">Visit the site</span>
     </a>
   </div>
 </div></section>
@@ -77,17 +106,15 @@
 <section id="how"><div class="wrap">
   <div class="sec-head"><h2>How I work</h2><span class="mono">02 — four disciplines, one repo</span></div>
   <div class="pillars">
-    <div class="pillar"><b>Engineering</b><p>TypeScript, React and Next.js on the front; Node and Python when the job needs them. Shipped to Cloudflare and Vercel, kept maintainable on purpose.</p></div>
-    <div class="pillar"><b>Testing</b><p>Cases derived from the contract, not from memory. A written test plan, a defect log with steps and expected results, and CI that runs the whole thing on every push.</p></div>
-    <div class="pillar"><b>Product</b><p>User stories with acceptance criteria before code. Scope decisions written down with the reasoning, including what is deliberately not in this version.</p></div>
-    <div class="pillar"><b>Data</b><p>SQL and Power BI dashboards behind the work: what the suite caught, how fast, where the risk sits — and the honest finding when the data says the tool is weaker than it looks.</p></div>
+    <div class="pillar"><b>Engineering</b><p>TypeScript, React and Next.js on the front; Node, SQLite and Python when the job needs them. Shipped to Cloudflare and Vercel, or onto a machine in the back office, and kept maintainable on purpose.</p></div>
+    <div class="pillar"><b>Testing</b><p>Cases derived from the contract, not from memory. A written test plan, a defect log with steps and expected results, and the whole suite run on every push.</p></div>
+    <div class="pillar"><b>Product</b><p>User stories with acceptance criteria before code. Scope decisions written down with the reasoning, including what is deliberately not in this version and why.</p></div>
+    <div class="pillar"><b>Data</b><p>SQL and Power BI behind the work: what the suite caught, where the money leaks, which bookings go missing, and the honest finding when the data says the tool is weaker than it looks.</p></div>
   </div>
 </div></section>
 
-
-
 <section id="experience"><div class="wrap">
-  <div class="sec-head"><h2>Experience</h2><span class="mono">04 — where the years went</span></div>
+  <div class="sec-head"><h2>Experience</h2><span class="mono">03 — where the years went</span></div>
 
   <div class="xp">
     <div class="when">2024 — now</div>
@@ -97,7 +124,7 @@
       <ul>
         <li>Designed and shipped the company website end to end: Next.js, TypeScript, Tailwind, Sanity CMS.</li>
         <li>Built the component and page-template set the site runs on, and modelled the CMS so non-technical staff publish without a developer.</li>
-        <li>Set up centralised server infrastructure connecting company devices — shared storage, scheduled backups, access control.</li>
+        <li>Set up centralised server infrastructure connecting company devices: shared storage, scheduled backups, access control.</li>
         <li>First line of technical support for colleagues: data-collection tooling, machine setup, day-to-day IT.</li>
       </ul>
     </div>
@@ -152,20 +179,9 @@
 </div></footer>
 
 <script>
-// stagger section reveals as they enter the viewport
-document.querySelectorAll("section .card, section .pillar, section .xp, section .sec-head, table.road").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=((i%4)*60)+"ms";});
+document.querySelectorAll("section .card, section .feature, section .pillar, section .xp, section .sec-head").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=((i%4)*60)+"ms";});
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-// pointer-follow glow on cards
-document.querySelectorAll("a.card").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");});});
-fetch('data/projects.json').then(r=>r.json()).then(list=>{
-  const body=document.getElementById('road-body');
-  body.innerHTML=list.slice(0,6).map(p=>`<tr>
-    <td class="num">${String(p.n).padStart(2,'0')}</td>
-    <td><b style="font-weight:500">${p.name}</b><div style="color:var(--muted);font-size:13px;margin-top:2px">${p.title}</div></td>
-    <td class="hide-sm mono" style="color:var(--muted)">${p.disc}</td>
-    <td><span class="state ${p.status}">${p.status}</span></td>
-  </tr>`).join('');
-}).catch(()=>{});
+document.querySelectorAll("a.card, a.feature").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");});});
 </script>
 </body></html>
