@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CreditLedger — Hossam Sultan</title>
-<meta name="description" content="Credit sales and receivables for a trader who sells on account: stock, credit limits, instalments, ageing, late fees, a double-entry ledger with trial balance, and a vendor portal.">
+<meta name="description" content="Credit sales and receivables for a trader who sells on account: stock, credit limits, instalments, ageing, late fees, a double-entry ledger with trial balance, and a customer portal.">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 <nav><div class="wrap"><a class="brand" href="../index.html">Hossam<b>.</b>Sultan</a>
 <ul><li><a href="../index.html#work">Projects</a></li><li><a href="../roadmap.html">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
 
 <header class="case-head"><div class="wrap">
-  <div class="eyebrow"><span class="dot"></span><span class="mono">Trade and finance · Next.js · TypeScript</span></div>
+  <div class="eyebrow"><span class="dot"></span><span class="mono">Trade and finance · Node · Express · SQLite</span></div>
   <h1>CreditLedger</h1>
   <p class="lede">Credit sales, receivables and the books, for the trader who sells on account and currently keeps it in a notebook.</p>
   <div class="links">
@@ -14,7 +14,7 @@
   </div>
   <div class="case-meta">
     <div><span>Role</span><b>Product, build, tests, analysis</b></div>
-    <div><span>Stack</span><b>Next.js, TypeScript, SQL</b></div>
+    <div><span>Stack</span><b>Node, Express, SQLite, vanilla JS</b></div>
     <div><span>Demo</span><b>Public demo opening</b></div>
   </div>
 </div></header>
@@ -32,24 +32,40 @@
   <h3>The books</h3>
   <p>Every sale, payment and stock movement posts to a double-entry general ledger, so the trial balance balances by construction rather than by a spreadsheet check at the end. Profit and loss and the balance sheet are read off the same postings, which means the receivables figure on the balance sheet and the ageing report are the same number.</p>
   <h3>Collecting</h3>
-  <p>Payment reminders for what is due and what is late, CSV import for the customer list and the opening balances a trader already has, and a vendor portal where the customer signs in and sees their own statement, their next instalment and their balance, and nothing else.</p>
+  <p>Payment reminders for what is due and what is late, CSV import for the customer list and the opening balances a trader already has, and two portals: the customer signs in and sees their own statement, their next instalment and their balance, and nothing else; the supplier sees what the shop owes them.</p>
   <h3>What the sale earned</h3>
   <p>Profit per sale is the sale price minus the cost at the time of sale, per line, summed. The dashboard reports profit on credit sales rather than revenue, because revenue on a sale that will not be collected is a story.</p>
 
+  <h3>Around the ledger</h3>
+  <p>Quotes that become a credit sale without retyping, invoices that repeat on a schedule for the customer who buys the same thing every month, credit notes that put a return back through the ledger, and a library of nineteen saved SQL reports next to the built-in ones.</p>
+
   <div class="gallery">
-    <figure class="wide"><div class="fshot-empty" style="border-style:dashed"><b>Screenshots next</b><span>Receivables ageing, the ledger and the books go up with the public demo.</span></div></figure>
+    <figure class="wide"><img src="../assets/shots/cl-dashboard.webp" alt="Dashboard: money owed by customers, overdue, due in seven days, collected this month, expenses, net position, and daily movement">
+      <figcaption>Dashboard · every number in the system, over 7, 30 or 90 days</figcaption></figure>
+    <figure><img src="../assets/shots/cl-reports.webp" alt="Receivables ageing by customer in the not yet due, 1-30, 31-60, 61-90 and over 90 day buckets">
+      <figcaption>Receivables ageing · the five buckets a collector works in</figcaption></figure>
+    <figure><img src="../assets/shots/cl-reminders.webp" alt="Reminder queue listing who is overdue, days late, remaining balance and a WhatsApp reminder button">
+      <figcaption>Reminders · who to chase today, with the message ready</figcaption></figure>
+    <figure><img src="../assets/shots/cl-books.webp" alt="Trial balance with debit, credit and net per account, totalling 1,653,181.33 EGP on both sides">
+      <figcaption>Trial balance · written from every invoice, payment and expense, and it balances</figcaption></figure>
+    <figure><img src="../assets/shots/cl-books-pnl.webp" alt="Profit and loss with sales, sales returns, income, cost of goods sold, rent, salaries, transport and utilities">
+      <figcaption>Profit and loss · read off the same postings</figcaption></figure>
+    <figure><img src="../assets/shots/cl-quotes.webp" alt="Quotes list with customer, date, total and status">
+      <figcaption>Quotes · a quote becomes a credit sale without retyping</figcaption></figure>
+    <figure><img src="../assets/shots/cl-portal.webp" alt="Customer portal showing the balance, overdue amount, instalment due dates and payments">
+      <figcaption>Customer portal · the buyer sees their balance and nothing else</figcaption></figure>
   </div>
 
   <h2>The four disciplines</h2>
   <div class="split">
-    <div class="panel"><b>Engineering</b><p>Next.js and TypeScript with the money maths in one place, a repository boundary so the in-memory demo store and a real database are the same code path, and posting functions that refuse an unbalanced entry.</p></div>
-    <div class="panel"><b>Testing</b><p>Unit tests over money maths, credit control, instalment rounding and receivables, plus a written test plan and a defect log of the bugs found and fixed while building. The rounding remainder and the credit-limit boundary are the two places a bug would cost real money, so they are the two most tested.</p></div>
-    <div class="panel"><b>Product</b><p>A product brief with users, four user stories and acceptance criteria, and the scope decisions with their reasoning, including why interest is deliberately absent: the tool records what was agreed, it does not price credit.</p></div>
+    <div class="panel"><b>Engineering</b><p>Express and SQLite with the money maths in one place, a repository layer between the routes and the database, and posting functions that refuse an unbalanced entry. Arabic and English run off one set of keys, and the book backs up and restores from a script.</p></div>
+    <div class="panel"><b>Testing</b><p>116 tests across 17 files, run with <code>npm test</code>. The suite boots the real Express app on an ephemeral port against a throwaway SQLite file and drives it over HTTP, so nothing is mocked: the same middleware, the same SQL and the same transactions that run in production. <a href="https://github.com/Hossam-sultan/creditledger/blob/main/TEST_PLAN.md">TEST_PLAN.md</a> maps each area to the test that proves it, starting with the two places a bug costs real money: the instalment rounding remainder and the credit-limit boundary.</p></div>
+    <div class="panel"><b>Product</b><p>A product brief with users, user stories and acceptance criteria, and the scope decisions with their reasoning, including why interest is deliberately absent: the tool records what was agreed, it does not price credit. Then a written audit against the systems a trader would switch from, Zoho Books, Qoyod, Wafeq, Daftra, Vyapar and Tally, stating plainly what they have and this does not.</p></div>
     <div class="panel"><b>Data</b><p>What the ageing report and the profit figure say, and the collection policy they support. The honest finding is written down too: reminders change when money arrives, not whether it arrives.</p></div>
   </div>
 
   <h2>What I would do next</h2>
-  <p>Move the store to Postgres and put the ledger behind a database transaction, add a statement PDF the trader can send on WhatsApp, and let the vendor portal take a payment promise with a date so the ageing report knows what is expected.</p>
+  <p>Move the store to Postgres and put the ledger behind a database transaction, add a statement PDF the trader can send on WhatsApp, and let the portal take a payment promise with a date so the ageing report knows what is expected.</p>
 
   <p style="margin-top:36px"><a class="btn" href="../roadmap.html">Back to the work</a></p>
 </div></section>

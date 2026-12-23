@@ -22,7 +22,7 @@
 <header class="hero"><div class="wrap">
   <div class="eyebrow"><span class="dot"></span><span class="mono">Cairo · open to work · remote</span></div>
   <h1>Hossam Sultan</h1>
-  <p class="lede">I build web products in <b>React and Next.js</b>, and the systems a business runs on: a restaurant floor, a trader's ledger, a clinic's diary. Tested hard enough to trust, decided before they were built, measured after release. Three years in production. <b>Every project here carries all four</b>: the software, the test evidence, the product reasoning, and the analysis.</p>
+  <p class="lede">I build web products in <b>React and Next.js</b>, and the systems a business runs on: a restaurant floor, a trader's ledger, a clinic's diary. Tested hard enough to trust, decided before they were built, measured after release. Three years in production. <b>Every system I build carries all four</b>: the software, the test evidence, the product reasoning, and the analysis.</p>
   <div class="links">
     <a class="btn solid" href="#work">See the work</a>
     <a class="btn" href="cv/Hossam-Sultan-CV.pdf">Download CV</a>
@@ -31,7 +31,7 @@
   </div>
   <div class="stats">
     <div class="stat"><b>3+</b><span>years shipping production web</span></div>
-    <div class="stat"><b>4</b><span>disciplines in every repo</span></div>
+    <div class="stat"><b>4</b><span>disciplines in every system</span></div>
     <div class="stat"><b>84</b><span>tests in the restaurant system</span></div>
   </div>
 </div></header>
@@ -39,37 +39,43 @@
 <section id="work"><div class="wrap">
   <div class="sec-head"><h2>Selected work</h2><span class="mono">01 — systems, then sites</span></div>
 
-  <a class="feature" href="work/maeda.html">
+  <div class="feature">
     <div class="fbody">
       <div><span class="tag demo">Demo opening</span><span class="tag">Node</span><span class="tag">SQLite</span><span class="tag">Offline</span><span class="tag">Arabic + English</span></div>
-      <h3>Maeda — Restaurant OS</h3>
-      <p>A complete restaurant system that runs on one machine inside the restaurant, with no internet: point of sale, kitchen display, bookings and a walk-in queue, stock across warehouses, suppliers and purchase orders, the rota against real clock-ins, gift cards, split and per-seat billing, menu pricing with bulk repricing, an Egyptian e-invoice export, a seven-day sales forecast and fourteen reports. The code belongs to whoever runs it.</p>
+      <h3><a href="work/maeda.html">Maeda — Restaurant OS</a></h3>
+      <p>A complete restaurant system that runs on one machine inside the restaurant, with no internet: point of sale, kitchen display, bookings and a walk-in queue, stock across warehouses, suppliers and purchase orders, the rota against real clock-ins, gift cards, split and per-seat billing, menu pricing with bulk repricing, an Egyptian e-invoice export, a seven-day sales forecast and fourteen reports.</p>
       <ul class="specs">
         <li>84 tests</li>
         <li>zero runtime dependencies</li>
         <li>19 SQL reports in the data library</li>
         <li>self-hosted</li>
       </ul>
-      <span class="more">Read the case study</span>
+      <div class="cardlinks">
+        <a class="btn" href="work/maeda.html">Case study</a>
+        <a class="btn" href="https://github.com/Hossam-sultan/maeda-restaurant-os">Code</a>
+      </div>
     </div>
     <div class="fshot"><img src="assets/shots/maeda-dashboard.webp" alt="Maeda dashboard: today's sales, food cost, net profit, stock value, bookings and the door queue, with a fourteen-day sales trend"></div>
-  </a>
+  </div>
 
-  <a class="feature" href="work/creditledger.html">
+  <div class="feature">
     <div class="fbody">
-      <div><span class="tag demo">Demo opening</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Accounting</span></div>
-      <h3>CreditLedger — credit sales and receivables</h3>
+      <div><span class="tag demo">Demo opening</span><span class="tag">Node</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">Accounting</span></div>
+      <h3><a href="work/creditledger.html">CreditLedger — credit sales and receivables</a></h3>
       <p>For the trader who sells on account and keeps it in a notebook. Stock, customers with credit limits, instalment schedules, ageing and late fees, a double-entry general ledger with trial balance, profit and loss and balance sheet, payment reminders, CSV import and a portal where the customer sees their own statement.</p>
       <ul class="specs">
+        <li>116 tests</li>
         <li>double-entry ledger</li>
         <li>trial balance</li>
-        <li>ageing and late fees</li>
-        <li>vendor portal</li>
+        <li>customer portal</li>
       </ul>
-      <span class="more">Read the case study</span>
+      <div class="cardlinks">
+        <a class="btn" href="work/creditledger.html">Case study</a>
+        <a class="btn" href="https://github.com/Hossam-sultan/creditledger">Code</a>
+      </div>
     </div>
-    <div class="fshot"><div class="fshot-empty"><b>Screenshots next</b><span>Ledger, receivables ageing and the books. They go up with the public demo.</span></div></div>
-  </a>
+    <div class="fshot"><img src="assets/shots/cl-dashboard.webp" alt="CreditLedger dashboard: owed by customers, overdue, due in seven days, collected, expenses and net position"></div>
+  </div>
 
   <div class="grid-2">
     <a class="card" href="work/clinicflow.html">
